@@ -1,0 +1,11 @@
+# run output — never commit evidence or results
+nemesiis-results/
+results/
+ev*/
+evidence*/
+*.log
+!detection/*.rules
+lab/last-validate.json
+__pycache__/
+*.pyc
+.DS_Store

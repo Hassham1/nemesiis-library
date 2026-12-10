@@ -1,0 +1,27 @@
+# Suricata rules for CVE-2026-142748 (NemesIIS)
+# Source: VulnCheck, "CVE-2026-142748: Microsoft .NET Framework RCE Analysis"
+# https://www.vulncheck.com/blog/cve-2026-142748-nemesiis (published 2026-12-08, public)
+# Included here with attribution for defender convenience; credit VulnCheck.
+
+alert http any any -> any any ( \
+    msg:"VULNCHECK CVE-2026-142748 Microsoft .NET Framework ASP.NET Request Path Code Injection Attempt"; \
+    flow:to_server,established; \
+    http.uri.raw; content:"%E2%80%A"; nocase; \
+    pcre:"/^[^?]*(?:%E2%80%9[CD]|%EF%BC%82)[^?]*%E2%80%A[89]/i"; \
+    reference:cve,CVE-2026-142748; \
+    classtype:web-application-attack; \
+    sid:12705019; rev:1; \
+)
+
+alert http any any -> any any ( \
+    msg:"VULNCHECK CVE-2026-142748 Microsoft .NET Framework ASP.NET Canonicalization Bypass (Long Path Variant) Attempt"; \
+    flow:to_server,established; \
+    http.uri; content:".."; \
+    http.uri.raw; content:"/"; \
+    pcre:"/^[^?]{150}/"; \
+    pcre:"/^[^?]*(?:[\/\\]|%2f|%5c)(?:\.|%2e){2}(?:\.|%2e|%20)+(?:[\/\\]|%2f|%5c)/i"; \
+    reference:cve,CVE-2026-142748; \
+    classtype:web-application-attack; \
+    sid:12705018; rev:1; \
+)
+
