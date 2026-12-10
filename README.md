@@ -34,7 +34,10 @@ nemesiis-library/
 │   └── CVE-2026-142748-build.yaml # passive patch-triage template (runtime build disclosure)
 ├── defender/
 │   ├── Check-NemesIIS.ps1     # Windows audit: patch level, configs, log scan
-│   └── scan-iis-logs.py       # cross-platform IIS log scanner (exploitation indicators)
+│   ├── scan-iis-logs.py       # cross-platform IIS log scanner (exploitation indicators)
+│   └── upstream/              # OffSeq nemesiis-check toolkit (MIT): authoritative host
+│                              #   patch check, exposure scanner, IIS+HTTPERR log hunter,
+│                              #   Sentinel/Splunk queries — lab-tested, use as primary
 ├── detection/
 │   └── suricata.rules         # network IDS rules (VulnCheck, public, attributed)
 ├── lab/
@@ -95,6 +98,9 @@ python3 defender/scan-iis-logs.py --logs "C:\inetpub\logs\LogFiles" --out findin
    mode and `defaultLanguage="c#"` also block the published payload — but patch anyway.
 3. Hunt for compromise if logs show exploitation: processes spawned by `w3wp.exe`,
    web shells, unexpected WinSxS `default.aspx` compiles in the ASP.NET temp folder.
+4. For the authoritative patch verdict use `defender/upstream/Check-NemesIIS.ps1`
+   (OffSeq's lab-tested host check: GAC + running-worker DLL versions, pending-restart
+   detection, `NO_FIX_AVAILABLE_REVIEW` verdict for Server 2012/2012 R2).
 
 ## Detection summary
 
@@ -105,6 +111,7 @@ python3 defender/scan-iis-logs.py --logs "C:\inetpub\logs\LogFiles" --out findin
 | Scanner | `nuclei/CVE-2026-142748-build.yaml` | runtime build disclosure (patch triage, info) |
 | Host logs | `defender/scan-iis-logs.py`, `Check-NemesIIS.ps1 -ScanLogs` | IIS 404s with encoded curly quotes/line separators |
 | Host config | `Check-NemesIIS.ps1` | vulnerable `System.Web.dll` build, missing `targetFramework` |
+| Host patch (authoritative) | [`offseq/nemesiis-check`](https://github.com/offseq/nemesiis-check) (MIT, bundled in `defender/upstream/`) | `System.Web.dll` vs fixed builds incl. GAC + running workers, pending-restart detection |
 | EDR | — | ⚠ the weaponized reverse-shell variant (upstream htb-lab) writes **no marker** and answers 500 — marker scanners miss it; watch for `w3wp.exe` outbound HTTP + in-memory assembly load + reverse connections |
 
 ## Key technical facts
