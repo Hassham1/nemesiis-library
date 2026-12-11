@@ -5,12 +5,6 @@
 | `nemesiis_poc.py` | CVE-2026-142748 marker-only PoC (46 WinSxS variants, header+body detection, patch-triage helpers) | **verbatim** from [dinosn/CVE-2026-142748](https://github.com/dinosn/CVE-2026-142748) (MIT), updated 2026-12-10 |
 | `Nemesiis.py` | all-in-one pipeline: HTTP discovery → IIS/ASP.NET fingerprint → patch map → NemesIIS check (gated by `--authorized`) | this library |
 
-**CVE-2026-105519 (separate out-of-band-fixed flaw, Dec 10):** a second gated lab PoC —
-protected-source disclosure + conditional machineKey-to-ViewState RCE on classic
-ASP.NET Forms-auth estates. Fetch via `./fetch-105519-poc.sh` (sha256-pinned, no
-upstream license → fetch rather than redistribute). Study note:
-`docs/cve-2026-105519.md`.
-
 **Lab reverse-shell variant (fetched, not redistributed):** the author publishes a validated
 reverse-shell RCE variant — in-memory second-stage assembly, no disk writes — at
 [dinosn/CVE-2026-142748-htb-lab](https://github.com/dinosn/CVE-2026-142748-htb-lab),
