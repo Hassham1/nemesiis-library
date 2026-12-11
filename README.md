@@ -28,7 +28,8 @@ nemesiis-library/
 │   ├── nemesiis_poc.py        # public PoC (dinosn/CVE-2026-142748, MIT) — verbatim
 │   ├── Nemesiis.py            # all-in-one pipeline: discover → fingerprint → patch map
 │   │                          #   → NemesIIS check (gated by --authorized)
-│   └── fetch-lab-poc.sh       # fetches the upstream reverse-shell lab PoC (sha256-pinned)
+│   ├── fetch-lab-poc.sh       # fetches the upstream reverse-shell lab PoC (sha256-pinned)
+│   └── fetch-105519-poc.sh    # fetches the CVE-2026-105519 disclosure/RCE PoC (sha256-pinned)
 ├── nuclei/
 │   ├── CVE-2026-142748.yaml       # detection template (46 WinSxS payload variants, safe)
 │   └── CVE-2026-142748-build.yaml # passive patch-triage template (runtime build disclosure)
