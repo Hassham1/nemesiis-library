@@ -199,8 +199,12 @@ def nemesiis_active(base, timeout, insecure, delay, evdir, transport="h1", doubl
          "channel": "", "patched": False, "stopped": "", "nonce": nonce,
          "transport": transport, "double_encode": double_encode}
     rejects = forbidden = 0
-    for name in nemesiis.WINSXS_DIRS:
-        path = nemesiis.path_universal(name, nonce)
+    # all built-in carriers: WebAdmin default.aspx pages + PowerShell Web Access
+    # logon.aspx pages (upstream Dec-10 addition, outside the WebAdmin component)
+    vehicles = [(d, "default.aspx") for d in nemesiis.WINSXS_DIRS]
+    vehicles += list(getattr(nemesiis, "WINSXS_PAGES", []))
+    for name, page in vehicles:
+        path = nemesiis.path_universal(name, nonce, page=page)
         if double_encode:
             path = path.replace("%", "%25")
         started = time.monotonic()
@@ -214,7 +218,7 @@ def nemesiis_active(base, timeout, insecure, delay, evdir, transport="h1", doubl
         m = re.search(rb"NEMESIIS-RCE:([^\s<>&\"']{1,63})", body)
         hdr_hit = hdrs.get("x-nemesiis", "") == nonce
         if m or hdr_hit:
-            v.update(vulnerable=True, winsxs_dir=name, http_status=code,
+            v.update(vulnerable=True, winsxs_dir=name, page=page, http_status=code,
                      channel="body" if m else "header:X-NemesIIS",
                      hostname=m.group(1).decode("latin-1") if m else "")
             if evdir:
@@ -253,7 +257,7 @@ def nemesiis_active(base, timeout, insecure, delay, evdir, transport="h1", doubl
             v["stopped"] = "3x403 — WAF/access policy refuses the URL shape"
             return v
         time.sleep(delay)
-    v["stopped"] = "no marker in 46 names — legacy path off (targetFramework>=4.6.2) or unknown WinSxS"
+    v["stopped"] = f"no marker across {len(vehicles)} carrier pages — legacy path off (targetFramework>=4.6.2) or unknown WinSxS"
     return v
 
 

@@ -107,7 +107,7 @@ def run_suite():
     print("[suite 6] targetFramework site (all 404)")
     v = Nemesiis.nemesiis_active(URLS["targetframework"], 5, True, 0, None)
     check("tf-site: full sweep, honestly inconclusive",
-          (not v.get("vulnerable")) and v.get("checked") == 46
+          (not v.get("vulnerable")) and v.get("checked") == len(nemesiis.WINSXS_DIRS) + len(nemesiis.WINSXS_PAGES)
           and "legacy path off" in v.get("stopped", ""))
 
     print("[suite 7] C# site (500 after compile delay)")
